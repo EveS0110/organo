@@ -6,7 +6,7 @@ import Time from './componentes/Time';
 
 function App() {
 
-  const times = [
+  const [times , setTimes] = useState([
   {
     nome: 'Programação',
     corPrimaria:'#57C278',
@@ -43,11 +43,24 @@ function App() {
     corSecundaria:'#FFEEDF'
   },
 
-  ]
+  ]);
 
   const [colaboradores, setColaboradores] = useState([]);
   const aoNovoColaboradorAdicionado = (colaborador) => {
     setColaboradores([...colaboradores, colaborador])
+  }
+
+  function deletarColaborador(colaborador) {
+    setColaboradores(colaboradores.filter(c => c !== colaborador));
+  }
+
+  function mudarCorDpTime(cor, nome) {
+    setTimes(times.map(time => {
+      if (time.nome === nome) {
+        return { ...time, corPrimaria: cor };
+      }
+      return time;
+    }))
   }
   
   return (
@@ -56,11 +69,13 @@ function App() {
       <Formulario times={times.map(time => time.nome)} aoColaboradorCadastrado={colaborador => aoNovoColaboradorAdicionado(colaborador)} />
      
       {times.map(time => <Time 
+      mudarCor={mudarCorDpTime}
       key={time.nome} 
       nome={time.nome} 
       corPrimaria={time.corPrimaria} 
       corSecundaria={time.corSecundaria} 
       colaboradores={colaboradores}
+      aoDeletar={deletarColaborador}
       />)}
     </div>
   );
