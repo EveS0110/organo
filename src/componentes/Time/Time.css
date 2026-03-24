@@ -2,7 +2,7 @@
     text-align: center;
     padding: 32px;
     position: relative;
-   
+    background-color: var(--cor-time);
 }
 
 .time h3 {
